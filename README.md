@@ -17,6 +17,18 @@ GENVM_VERSION=v0.6.0-rc19 pytest tests -q
 genvm-lint lint contracts/split_audit_gate.py
 ```
 
-## Live Deployment (Studionet 61999)
+## Live Deployment & Verified Workflow (Studionet 61999)
 
-- Status: Pending deployment & live verification.
+- **Contract address**: [`0xce2FbF2fCB72704729181Ac9B8FE797020BBeDD2`](https://explorer-studio.genlayer.com/address/0xce2FbF2fCB72704729181Ac9B8FE797020BBeDD2)
+- **Source SHA-256** (LF-normalized, 17,291 chars): `9ccdead763e0acc6309fb56dc1741e59ef3c58b3b94b32deef331a015276ff46`
+- **Controlled 5-transaction lifecycle** (`demo.json`, verified via `node scripts/verify.mjs`):
+  - `deploy` (`issuer` `0xdeda...8885`): `0x71ac685a886b8f46eea1915f4040cd3e9320c02d4b28a930b2acf15a9cbd9671`
+  - `create_policy` (`issuer`): `0xbe51659d559f4f7e4f9b170e9511d40ef3535513ec7e5f172f41f7802ff62b64` (`sid`: `eadbd9bda91b7f731821f66c15e81dac521d6f97b464ee4f326055bb6cf5395c`)
+  - `submit_case` (`auditor` `0x19f0...f878`): `0xc1cf73e8b692a257f1261c4731def991c49ab37fc9032e16c11aef83252f9398` (`cid`: `871ec54091fe54b812077ada8fe6fe74fc6655e90f87e6805157da2f40738fa4`, `det_passed: true`, `verdict: "accepted"`)
+  - `finalize_gate` (`auditor`): `0xd795907d6b382122add0ca6f5eaae5af20dea663e3ecbf71b31e8d311cf7b9bd`
+  - `revoke_policy` (`issuer`): `0x1d8da0e68007a809db8c1c4272a6185c8e8cbc367907de32d14e8632ffd8aad4` (receipt retained, `usable(cid) == false`)
+
+```bash
+npm ci --ignore-scripts
+node scripts/verify.mjs
+```
