@@ -1,0 +1,10 @@
+{
+  "det_rules": [
+    {"field": "uptime-bps", "op": "gte", "value": 9900},
+    {"field": "error-rate-bps", "op": "lte", "value": 50}
+  ],
+  "sem_rules": [
+    "Incident report explicitly names root cause and affected RPC endpoint.",
+    "Mitigation note confirms permanent fix or fallback routing is active."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "metrics": {
+    "uptime-bps": 9945,
+    "error-rate-bps": 12
+  },
+  "claims": [
+    "Root cause: Conduit RPC quota exhaustion on clarke-node-07 endpoint.",
+    "Mitigation: Switched primary traffic to backup endpoint with 401 alert active."
+  ]
+}
